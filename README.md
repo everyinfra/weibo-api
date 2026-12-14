@@ -4,7 +4,7 @@
 
 ## English
 
-This repo reads public Weibo data with Python or curl. You can search posts by keyword, read a single post and its comments, and look up an account's profile and posts. You need one EveryInfra API key. You do not need a Weibo account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 5 capabilities cost $0.56 to $0.81 per 1,000 calls. Failed calls and empty results are not charged. The EveryInfra Weibo API has 17 capabilities, all listed on the platform page: <https://everyinfra.com/en/weibo-api?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api>
+This repo reads public Weibo data with Python or curl. You can search posts by keyword, read a single post and its comments, and look up an account's profile and posts. You need one EveryInfra API key. You do not need a Weibo account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 5 capabilities cost $0.56 to $0.81 per 1,000 calls. Failed calls and empty results are not charged. The EveryInfra Weibo API has 17 capabilities, all listed on the platform page: <https://everyinfra.com/en/weibo-api?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api&utm_content=en_intro>
 
 ### Quick start
 
@@ -24,7 +24,7 @@ python main.py posts <user_id> --pages 2 --out user_posts.csv
 - For `user` and `posts`, use the numeric `author_id` from a `search` result as `user_id`. Nicknames do not work.
 - Without `--out`, the command prints the first 3 rows as JSON. With `--out`, it saves a .csv or .json file. The CSV has a BOM, so Excel opens it without garbled text.
 - `--pages N` follows `next_page_token` for N pages. Each page counts as one call.
-- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api#quickstart>
+- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api&utm_content=en_quickstart#quickstart>
 
 ### curl
 
@@ -62,7 +62,7 @@ Cursor and other clients that read `mcp.json` ([examples/mcp.json](examples/mcp.
 }
 ```
 
-Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api>
+Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api&utm_content=en_mcp>
 
 ### Price
 
@@ -76,8 +76,8 @@ Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a U
 
 - Billing is per call, about $0.00056 to $0.00081 each. Failed calls, empty results, parameter errors, and authentication failures are not charged.
 - Each page fetched with `--pages` counts as one call.
-- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api>
-- Prices for the other 12 Weibo capabilities are on the platform page: <https://everyinfra.com/en/weibo-api?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api>
+- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api&utm_content=en_pricing>
+- Prices for the other 12 Weibo capabilities are on the platform page: <https://everyinfra.com/en/weibo-api?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api&utm_content=en_pricing>
 
 ### Fields
 
@@ -102,7 +102,7 @@ These are the fields that the 5 capabilities returned in our test. Each meaning 
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 | `video_url` | Video link of the post. |
 
-All parameters and fields: <https://everyinfra.com/en/weibo-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api>
+All parameters and fields: <https://everyinfra.com/en/weibo-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api&utm_content=en_fields_search>
 
 #### `post_detail` (post details)
 
@@ -129,7 +129,7 @@ All parameters and fields: <https://everyinfra.com/en/weibo-api/search?utm_sourc
 | `image_urls` | Array of image links in the platform's display order; absent when there are no images. |
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 
-All parameters and fields: <https://everyinfra.com/en/weibo-api/post_detail?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api>
+All parameters and fields: <https://everyinfra.com/en/weibo-api/post_detail?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api&utm_content=en_fields_post_detail>
 
 #### `comments` (comments)
 
@@ -146,7 +146,7 @@ All parameters and fields: <https://everyinfra.com/en/weibo-api/post_detail?utm_
 | `posted_at` | Publish time in ISO 8601, UTC (for example 2026-08-07T12:34:56+00:00). |
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 
-All parameters and fields: <https://everyinfra.com/en/weibo-api/comments?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api>
+All parameters and fields: <https://everyinfra.com/en/weibo-api/comments?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api&utm_content=en_fields_comments>
 
 #### `profile` (profile or object details)
 
@@ -165,7 +165,7 @@ All parameters and fields: <https://everyinfra.com/en/weibo-api/comments?utm_sou
 | `cover_image_url` | Cover image. |
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 
-All parameters and fields: <https://everyinfra.com/en/weibo-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api>
+All parameters and fields: <https://everyinfra.com/en/weibo-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api&utm_content=en_fields_profile>
 
 #### `user_posts` (user content)
 
@@ -193,7 +193,7 @@ All parameters and fields: <https://everyinfra.com/en/weibo-api/profile?utm_sour
 | `duration_sec` | Video length in seconds (video posts on post_detail / user_posts, and video / collection_videos). |
 | `duration_seconds` | Duration in seconds. null for content that is not video or audio. |
 
-All parameters and fields: <https://everyinfra.com/en/weibo-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api>
+All parameters and fields: <https://everyinfra.com/en/weibo-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api&utm_content=en_fields_user_posts>
 
 ### FAQ
 
@@ -203,11 +203,11 @@ No. Send the `Authorization: Bearer` header with your API key. The request body 
 
 **How much does it cost? Are failed calls charged? Is there a free allowance?**
 
-Billing is per call, from $0.56 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api>
+Billing is per call, from $0.56 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api&utm_content=en_faq>
 
 **Can I connect the Weibo API to Claude or Cursor?**
 
-Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api>. An agent can then search Weibo content, read comments, and look up accounts by itself.
+Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api&utm_content=en_faq>. An agent can then search Weibo content, read comments, and look up accounts by itself.
 
 **What legal points apply when I use Weibo data?**
 
@@ -235,7 +235,7 @@ The EveryInfra Weibo API has 17 capabilities:
 - region codes
 - trending boards
 
-Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/weibo-api?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api>
+Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/weibo-api?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api&utm_content=en_faq>
 
 ### Tested
 
@@ -251,7 +251,7 @@ Before release, we ran the 5 commands in Quick start against the live API with t
 
 ## 中文
 
-本仓库用 Python 或 curl 读微博公开数据：按关键词搜微博，读单条微博详情和评论，查博主资料和他发布的微博。只需一把 EveryInfra API Key，不用微博账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 5 个能力每千次 $0.56 到 $0.81，失败和空结果不收费。微博共 17 个能力：<https://everyinfra.com/weibo-api?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api>
+本仓库用 Python 或 curl 读微博公开数据：按关键词搜微博，读单条微博详情和评论，查博主资料和他发布的微博。只需一把 EveryInfra API Key，不用微博账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 5 个能力每千次 $0.56 到 $0.81，失败和空结果不收费。微博共 17 个能力：<https://everyinfra.com/weibo-api?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api&utm_content=zh_intro>
 
 ### 快速开始
 
@@ -271,7 +271,7 @@ python main.py posts <user_id> --pages 2 --out user_posts.csv
 - `user` 和 `posts` 的 `user_id` 用 `search` 结果里的 `author_id`（数字 UID），不能用昵称。
 - 不加 `--out` 时打印前 3 条 JSON；加 `--out` 存成 .csv 或 .json。CSV 带 BOM，Excel 直接打开不乱码。
 - `--pages N` 按 `next_page_token` 翻页，每翻一页算一次调用。
-- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api#quickstart>
+- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api&utm_content=zh_quickstart#quickstart>
 
 ### 用 curl 调
 
@@ -309,7 +309,7 @@ Cursor 等读 `mcp.json` 的客户端（[examples/mcp.json](examples/mcp.json)�
 }
 ```
 
-Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api>
+Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api&utm_content=zh_mcp>
 
 ### 价格
 
@@ -323,8 +323,8 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 
 - 按调用次数计费，每次约 $0.00056 到 $0.00081；失败、空结果、参数错误和鉴权失败都不收费。
 - `--pages` 翻的每一页算一次调用。
-- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api>
-- 微博其他 12 个能力的单价见平台页 <https://everyinfra.com/weibo-api?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api>
+- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api&utm_content=zh_pricing>
+- 微博其他 12 个能力的单价见平台页 <https://everyinfra.com/weibo-api?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api&utm_content=zh_pricing>
 
 ### 返回字段
 
@@ -349,7 +349,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 | `video_url` | 视频链接；不是视频微博时没有。 |
 
-完整参数和字段：<https://everyinfra.com/weibo-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api>
+完整参数和字段：<https://everyinfra.com/weibo-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api&utm_content=zh_fields_search>
 
 #### `post_detail`（内容详情）
 
@@ -376,7 +376,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `image_urls` | 图片列表；不带图的微博没有。 |
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 
-完整参数和字段：<https://everyinfra.com/weibo-api/post_detail?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api>
+完整参数和字段：<https://everyinfra.com/weibo-api/post_detail?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api&utm_content=zh_fields_post_detail>
 
 #### `comments`（评论）
 
@@ -393,7 +393,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `posted_at` | 发布时间，ISO 8601 格式、UTC 时区（如 2026-08-07T12:34:56+00:00）。 |
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 
-完整参数和字段：<https://everyinfra.com/weibo-api/comments?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api>
+完整参数和字段：<https://everyinfra.com/weibo-api/comments?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api&utm_content=zh_fields_comments>
 
 #### `profile`（主页或对象详情）
 
@@ -412,7 +412,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `cover_image_url` | 封面图。 |
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 
-完整参数和字段：<https://everyinfra.com/weibo-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api>
+完整参数和字段：<https://everyinfra.com/weibo-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api&utm_content=zh_fields_profile>
 
 #### `user_posts`（用户内容）
 
@@ -440,7 +440,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `duration_sec` | 视频时长（秒；post_detail、user_posts、video、collection_videos、video_feed 的视频微博）。 |
 | `duration_seconds` | 时长，单位秒。 |
 
-完整参数和字段：<https://everyinfra.com/weibo-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api>
+完整参数和字段：<https://everyinfra.com/weibo-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api&utm_content=zh_fields_user_posts>
 
 ### 常见问题
 
@@ -450,11 +450,11 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 
 **怎么收费？失败了收不收钱？有免费额度吗？**
 
-按调用次数计费，每千次 $0.56 起。失败、空结果、参数错误和鉴权失败都不收费。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api>
+按调用次数计费，每千次 $0.56 起。失败、空结果、参数错误和鉴权失败都不收费。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api&utm_content=zh_faq>
 
 **能把微博接口接进 Claude、Cursor 吗？**
 
-能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api>。Agent 能自己搜微博内容、读评论、查账号。
+能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api&utm_content=zh_faq>。Agent 能自己搜微博内容、读评论、查账号。
 
 **用微博数据要注意哪些合规问题？**
 
@@ -462,7 +462,7 @@ EveryInfra 服务条款要求你自行确保数据用法符合适用法律和相
 
 **可以拿到微博的哪些数据？**
 
-微博有 17 个能力：关键词搜索、主页或对象详情、评论、热榜、内容详情、用户内容、账号搜索、转发列表、评论回复、话题搜索、在用户微博里搜索、视频详情、用户相册、合集里的视频、用户的视频合集、地区表、热搜榜单列表。每个能力的参数和返回字段见平台页 <https://everyinfra.com/weibo-api?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api>
+微博有 17 个能力：关键词搜索、主页或对象详情、评论、热榜、内容详情、用户内容、账号搜索、转发列表、评论回复、话题搜索、在用户微博里搜索、视频详情、用户相册、合集里的视频、用户的视频合集、地区表、热搜榜单列表。每个能力的参数和返回字段见平台页 <https://everyinfra.com/weibo-api?utm_source=github&utm_medium=example_repo&utm_campaign=weibo-api&utm_content=zh_faq>
 
 ### 实测记录
 
